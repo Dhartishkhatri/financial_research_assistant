@@ -1,0 +1,6 @@
+langchain
+langchain-ollama
+yfinance
+pandas
+langchain-tavily
+python-dotenv
