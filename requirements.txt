@@ -4,3 +4,5 @@ yfinance
 pandas
 langchain-tavily
 python-dotenv
+requests
+beautifulsoup4

@@ -64,32 +64,27 @@ class FinancialMetric(BaseModel):
 
         return self
 
-
 from datetime import date
+from pydantic import BaseModel, Field, model_validator
 
 
 class FinancialPeriod(BaseModel):
     period_type: PeriodType
-
-    fiscal_year: int = Field(
-        ge=1900,
-        le=2100
-    )
-
-    period_start: date
-
+    fiscal_year: int = Field(ge=1900, le=2100)
+    period_start: date | None = None
     period_end: date
 
     @model_validator(mode="after")
     def validate_period(self):
-
-        if self.period_start >= self.period_end:
+        if (
+            self.period_start is not None
+            and self.period_start >= self.period_end
+        ):
             raise ValueError(
-                "Period start must be before period end"
+                "period_start must be earlier than period_end"
             )
 
         return self
-
 
 from datetime import datetime, timezone
 
